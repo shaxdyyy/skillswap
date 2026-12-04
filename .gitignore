@@ -1,0 +1,14 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+.env.local
+*.sqlite3
+staticfiles/
+*.log
+.DS_Store
+.vercel/
+.runtime/
+*.zip
+wheelhouse/
