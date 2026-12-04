@@ -8,7 +8,14 @@ The suite verifies real business rules and access control rather than only match
 
 ## Additional verification
 
-Final local, MySQL CI, online persistence, and visual checks are recorded here once completed. Check the repository's Actions page for the latest SQLite/MySQL job results rather than assuming that the workflow file itself proves a passing run.
+- **Windows local setup:** the launcher created an isolated Python 3.14 environment, installed the bundled offline wheels, applied all migrations, seeded labelled sample accounts, and collected static assets successfully. The 27 tests passed on this Windows laptop, and `makemigrations --check --dry-run` reported no changes.
+- **MySQL 8.4:** GitHub Actions run `47283241372` completed successfully in both its `mysql` and `sqlite` jobs. The MySQL job installed the PyMySQL adapter and RSA dependencies, applied migrations, and passed the business-rule test suite against a running MySQL 8.4 service.
+- **Online deployment:** Vercel deployment `dpl_2SSQshng2Ha1NtoeZuNKupfs6LaN` was READY. `https://skillswap-students.vercel.app/health/` returned HTTP 200 and `skillswap:ok` against the connected persistent Neon PostgreSQL database.
+- **Live browser checks:** created a clearly named QA demonstration student; saved a profile; added teaching and learning skills; observed the expected reciprocal Sara/Graphic Design match; published a paused paid lesson with the correct INR price and duration; signed out and signed back in; created a live exchange request and withdrew it; confirmed the resulting cancelled state. Temporary QA skills were removed and the test listing remains paused.
+- **Visual checks:** inspected the public homepage and authenticated pages at desktop size, and checked the mobile public page and seller view at a 390-pixel viewport. The observed mobile page had no horizontal overflow. A transient stylesheet load recovered on reload.
+- **Local browser limitation:** the local WSGI server reached its ready state, but this Work session's network restrictions prevented the browser from reaching the localhost process. The earlier Waitress implementation also encountered Windows socket restrictions, so the local demo server now uses the standard-library threaded WSGI server, bound only to loopback. Launch `START_SKILLSWAP.bat` normally on the laptop to verify local browser access outside this restricted execution session. This is a local demonstration server, not the online production server.
+
+Check the repository's Actions page for the latest SQLite/MySQL job results after later commits. The recorded CI run above is specific evidence for that tested revision.
 
 ## Scope limits
 

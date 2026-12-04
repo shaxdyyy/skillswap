@@ -8,6 +8,6 @@ def run(*args):
 
 run('check', '--deploy', '--fail-level', 'ERROR')
 run('migrate', '--noinput')
-run('seed_demo' if os.getenv('SEED_SAMPLE_DATA', 'True') == 'True' else 'seed_demo',
-    *([] if os.getenv('SEED_SAMPLE_DATA', 'True') == 'True' else ['--catalog-only']))
+seed_options = [] if os.getenv('SEED_SAMPLE_DATA', 'True') == 'True' else ['--catalog-only']
+run('seed_demo', *seed_options)
 run('collectstatic', '--noinput')

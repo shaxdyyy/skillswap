@@ -4,6 +4,10 @@
 
 A complete Django application connecting students from any college for free skill exchanges and paid one-to-one lessons. Built with **Python, Django, HTML, CSS, JavaScript, and relational databases**. Supports **MySQL locally**, **PostgreSQL online**, and an easy **SQLite local demo**.
 
+**Live website:** https://skillswap-students.vercel.app/  
+**GitHub:** https://github.com/shaxdyyy/skillswap  
+**Source ZIP:** https://github.com/shaxdyyy/skillswap/archive/refs/heads/main.zip
+
 ## What you can demonstrate
 
 - Registration, login, password validation, login throttling, and password reset flow.

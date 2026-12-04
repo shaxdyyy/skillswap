@@ -29,7 +29,7 @@ Excluded: built-in video calls, recorded courses, card/UPI checkout, automated p
 | Local data | MySQL via PyMySQL; SQLite quick demonstration |
 | Online data | PostgreSQL via psycopg; Neon deployment configuration |
 | Authentication | Django password hashing, session cookies, CSRF protection |
-| Local web serving | Waitress on loopback port 8020 |
+| Local web serving | Threaded standard-library WSGI demo server on loopback port 8020 |
 | Online web serving | Vercel Django WSGI runtime |
 | Administration | Custom staff overview plus Django admin |
 
